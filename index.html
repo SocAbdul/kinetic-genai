@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinetic GenAI — Agentes de IA multilingües para comercio local y turístico</title>
+<meta name="description" content="Kinetic GenAI crea agentes de IA multilingües para comercio local y turístico en Barcelona. Probado en Kinetic Mobiles, junto a la Sagrada Família. Potenciada por IA, atendida por expertos.">
+<meta property="og:title" content="Kinetic GenAI — Tu negocio atiende en todos los idiomas">
+<meta property="og:description" content="Agentes de IA multilingües para comercio local y turístico. Caso real: Kinetic Mobiles, Barcelona.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1020'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='%23ffb020' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111830; --card:#161f3d; --line:#26315c;
+    --text:#f4f6ff; --muted:#a9b4d8; --accent:#ffb020; --accent2:#4dd0c4;
+    --radius:18px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.2px;color:var(--text)}
+  .logo span{color:var(--accent)}
+  .nav nav{display:flex;gap:20px;font-size:.95rem}
+  .nav nav a{color:var(--muted)}
+  .btn{display:inline-block;background:var(--accent);color:#1a1200;font-weight:700;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font-size:1rem}
+  .btn:hover{text-decoration:none;filter:brightness(1.07)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.small{padding:9px 18px;font-size:.92rem}
+  .hero{padding:72px 0 56px;background:radial-gradient(900px 480px at 85% -10%,#2a3565 0%,transparent 60%),radial-gradient(700px 420px at -10% 20%,#173a3a 0%,transparent 55%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--accent2);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+  h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.12;letter-spacing:-.5px;margin-bottom:18px}
+  h1 .hl{color:var(--accent)}
+  .lead{font-size:1.15rem;color:var(--muted);margin-bottom:28px;max-width:34em}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .micro{font-size:.88rem;color:var(--muted);margin-top:14px}
+  .chat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .chat-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff7a45);display:flex;align-items:center;justify-content:center;font-weight:800;color:#1a1200;flex:none}
+  .chat-head b{display:block;line-height:1.25}
+  .chat-head small{color:var(--accent2)}
+  .langs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .lang{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem;font-weight:600}
+  .lang.active{background:var(--accent);color:#1a1200;border-color:var(--accent)}
+  .msg{max-width:88%;padding:11px 15px;border-radius:16px;margin-bottom:10px;font-size:.97rem}
+  .msg.them{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg.us{background:#23406b;margin-left:auto;border-bottom-right-radius:4px}
+  .chat-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:6px}
+  section{padding:64px 0}
+  section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.2;margin-bottom:14px;letter-spacing:-.3px}
+  .sub{color:var(--muted);max-width:44em;margin-bottom:36px;font-size:1.05rem}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card .ico{font-size:1.7rem;margin-bottom:12px}
+  .card h3{margin-bottom:8px;font-size:1.12rem}
+  .card p{color:var(--muted);font-size:.97rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#1a1200;font-weight:800;margin-bottom:14px}
+  .step h3{margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.97rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:34px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+  .stat b{display:block;font-size:1.9rem;color:var(--accent);line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .quote{font-size:1.3rem;font-weight:700;text-align:center;padding:8px 0 0}
+  .quote small{display:block;font-weight:400;color:var(--muted);font-size:.95rem;margin-top:8px}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .price.featured{border-color:var(--accent)}
+  .price .tag{display:inline-block;background:var(--accent);color:#1a1200;font-weight:700;font-size:.8rem;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  .price .amount{font-size:2rem;font-weight:800;line-height:1.2}
+  .price .amount small{font-size:1rem;color:var(--muted);font-weight:400}
+  .price ul{list-style:none;margin:18px 0 24px;color:var(--muted)}
+  .price li{padding:5px 0 5px 26px;position:relative}
+  .price li::before{content:"✓";position:absolute;left:0;color:var(--accent2);font-weight:700}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin-top:10px}
+  .en-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .en-box p{color:var(--muted);margin-bottom:12px}
+  footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);font-size:.95rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid,.steps{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .price-grid{grid-template-columns:1fr}
+    .nav nav{display:none}
+    section{padding:48px 0}
+    .hero{padding:48px 0 40px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Kinetic <span>GenAI</span></a>
+    <nav>
+      <a href="#producto">Producto</a>
+      <a href="#caso-real">Caso real</a>
+      <a href="#precios">Precios</a>
+      <a href="#english">English</a>
+    </nav>
+    <a class="btn small" href="mailto:abdul@kineticmobiles.es?subject=Quiero%20una%20demo%20de%20Kinetic%20GenAI">Pedir demo</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Barcelona · Comercio local y turístico</span>
+        <h1>Tu negocio atiende en <span class="hl">todos los idiomas</span>, también cuando tú no puedes.</h1>
+        <p class="lead">Kinetic GenAI crea agentes de IA multilingües que responden a tus clientes, explican tus servicios y ayudan a vender a vecinos y turistas. Con una persona de tu equipo siempre al mando: potenciada por IA, atendida por expertos.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:abdul@kineticmobiles.es?subject=Quiero%20una%20demo%20de%20Kinetic%20GenAI">Pedir una demo</a>
+          <a class="btn ghost" href="#caso-real">Ver el caso real</a>
+        </div>
+        <p class="micro">Atención en español, inglés y catalán, y un poco de alemán. Piloto para los primeros negocios.</p>
+      </div>
+      <div class="chat" aria-label="Ejemplo de conversación multilingüe">
+        <div class="chat-head">
+          <div class="avatar">K</div>
+          <div><b>Asistente de tu negocio</b><small>● En línea · responde al instante</small></div>
+        </div>
+        <div class="langs" role="tablist" aria-label="Idioma del ejemplo">
+          <button class="lang active" data-lang="es" type="button">Español</button>
+          <button class="lang" data-lang="en" type="button">English</button>
+          <button class="lang" data-lang="ca" type="button">Català</button>
+          <button class="lang" data-lang="de" type="button">Deutsch</button>
+        </div>
+        <div id="chat-body"></div>
+        <p class="chat-note">Ejemplo ilustrativo de cómo responde el agente. Toca un idioma para verlo.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="producto">
+    <div class="wrap">
+      <h2>El problema: clientes que no esperan</h2>
+      <p class="sub">Un turista pregunta a las 23:00 en su idioma. Un vecino escribe mientras atiendes en el mostrador. Si nadie responde, ese cliente compra en otro sitio. Kinetic GenAI responde al momento, en su idioma, con la información real de tu negocio.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico">🌍</div>
+          <h3>Multilingüe de verdad</h3>
+          <p>Español, inglés y catalán, y un poco de alemán. El agente detecta el idioma del cliente y responde en ese idioma, sin que tu equipo tenga que dominarlos todos.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🛎️</div>
+          <h3>Atención que vende</h3>
+          <p>Horarios, precios, servicios, cómo llegar, qué incluye cada opción. Respuestas claras que convierten preguntas en visitas, reservas y ventas.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🤝</div>
+          <h3>Humanos al mando</h3>
+          <p>La IA atiende lo repetitivo y pasa a tu equipo lo importante. Nunca decimos que tu negocio funciona sin humanos: funciona mejor con ellos.</p>
+        </div>
+        <div class="card">
+          <div class="ico">🏪</div>
+          <h3>Hecho para comercio local</h3>
+          <p>Tiendas, clínicas, inmobiliarias, talleres, restaurantes y servicios de barrio que reciben clientes de muchos países, como pasa cada día junto a la Sagrada Família.</p>
+        </div>
+        <div class="card">
+          <div class="ico">⚙️</div>
+          <h3>Con tu información real</h3>
+          <p>El agente aprende de tus servicios, precios y normas. Si algo no lo sabe, lo dice y deriva a una persona en vez de inventar.</p>
+        </div>
+        <div class="card">
+          <div class="ico">📈</div>
+          <h3>Sin perder mensajes</h3>
+          <p>Cada conversación queda registrada para que veas qué preguntan tus clientes y dónde se pierden ventas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Cómo funciona</h2>
+      <p class="sub">Tres pasos, sin que tengas que aprender tecnología.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Nos cuentas tu negocio</h3>
+          <p>Servicios, precios, horarios y las preguntas que más te hacen. Lo dejamos todo claro y verificado contigo.</p>
+        </div>
+        <div class="step">
+          <h3>Creamos tu agente</h3>
+          <p>Configuramos el asistente multilingüe con tu tono y tus normas, y lo probamos contigo antes de publicarlo.</p>
+        </div>
+        <div class="step">
+          <h3>Empieza a atender</h3>
+          <p>Tu agente responde a clientes y turistas, y tu equipo entra cuando hace falta una persona.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="caso-real">
+    <div class="wrap">
+      <h2>Caso real: Kinetic Mobiles, Barcelona</h2>
+      <p class="sub">Kinetic GenAI nace dentro de una tienda real, no en una presentación. Kinetic Mobiles, en Calle Cartagena 309 junto a la Sagrada Família, es atendida por Abdullah y su padre y recibe cada día a vecinos y turistas de todo el mundo. Ahí probamos primero lo que ofrecemos a otros negocios.</p>
+      <div class="stats">
+        <div class="stat"><b>15 años</b><span>de tienda en el barrio</span></div>
+        <div class="stat"><b>4.8/5</b><span>en Google · 211 reseñas</span></div>
+        <div class="stat"><b>+1.000</b><span>reparaciones y SOS en 2026</span></div>
+        <div class="stat"><b>+2.000</b><span>móviles vendidos en 2026</span></div>
+      </div>
+      <p class="quote">«Potenciada por IA, atendida por expertos»<small>Sin gasto en publicidad: clientes que llegan por reseñas, barrio y recomendación.</small></p>
+    </div>
+  </section>
+
+  <section class="alt" id="precios">
+    <div class="wrap">
+      <h2>Precios claros</h2>
+      <p class="sub">Estamos en fase piloto con los primeros negocios. Precio de fundador para quien entra ahora, sin permanencia.</p>
+      <div class="price-grid">
+        <div class="price featured">
+          <span class="tag">Piloto · primeros negocios</span>
+          <div class="amount">199 € <small>puesta en marcha</small></div>
+          <div class="amount" style="font-size:1.4rem">+ 79 €/mes <small>+ IVA</small></div>
+          <ul>
+            <li>Agente multilingüe con tu información real</li>
+            <li>Español, inglés, catalán y un poco de alemán</li>
+            <li>Derivación a tu equipo cuando hace falta una persona</li>
+            <li>Precio de fundador mantenido 12 meses</li>
+            <li>Sin permanencia</li>
+          </ul>
+          <a class="btn" href="mailto:abdul@kineticmobiles.es?subject=Quiero%20el%20piloto%20de%20Kinetic%20GenAI">Quiero el piloto</a>
+        </div>
+        <div class="price">
+          <span class="tag" style="background:var(--card);color:var(--muted);border:1px solid var(--line)">Después del piloto</span>
+          <div class="amount">490 € <small>puesta en marcha</small></div>
+          <div class="amount" style="font-size:1.4rem">+ 129 €/mes <small>+ IVA</small></div>
+          <ul>
+            <li>Todo lo del piloto</li>
+            <li>Precio estándar para negocios que entren después</li>
+            <li>Soporte y mejoras continuas del agente</li>
+          </ul>
+          <a class="btn ghost" href="mailto:abdul@kineticmobiles.es?subject=Informaci%C3%B3n%20sobre%20Kinetic%20GenAI">Pedir información</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <p class="sub">Sin letra pequeña.</p>
+      <details>
+        <summary>¿La IA sustituye a mi equipo?</summary>
+        <p>No. Responde lo repetitivo y fuera de horario, y pasa a una persona lo importante. Tu equipo sigue atendiendo; simplemente deja de perder mensajes.</p>
+      </details>
+      <details>
+        <summary>¿En qué idiomas atiende?</summary>
+        <p>Español, inglés y catalán, y un poco de alemán. Es lo que usamos cada día con vecinos y turistas en Barcelona.</p>
+      </details>
+      <details>
+        <summary>¿Ya tenéis clientes pagando?</summary>
+        <p>Estamos en fase piloto: el primer caso real es nuestra propia tienda, Kinetic Mobiles, y buscamos los primeros negocios piloto con precio de fundador. Preferimos decirlo claro a inventar logos.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si el agente no sabe algo?</summary>
+        <p>Lo dice y deriva la conversación a tu equipo. No inventa precios ni promete cosas que tu negocio no ofrece.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="alt" id="english">
+    <div class="wrap">
+      <div class="en-box">
+        <h2>Kinetic GenAI in English</h2>
+        <p>Kinetic GenAI builds multilingual AI agents for local and tourist-facing businesses in Barcelona. The agent answers customers in Spanish, English and Catalan, and a little German, explains your services and prices, and hands over to your team whenever a human is needed. AI-powered, expert-attended — never human-free.</p>
+        <p>Our real-world testbed is Kinetic Mobiles, our family shop by the Sagrada Família (Calle Cartagena 309): 15 years in the neighbourhood, 4.8/5 on Google with 211 reviews, more than 1,000 repairs and emergency assists and more than 2,000 phones sold in 2026, with no advertising spend.</p>
+        <p>We are onboarding our first pilot businesses: €199 setup + €79/month + VAT, founder price held for 12 months, no lock-in. Standard pricing afterwards is €490 + €129/month + VAT.</p>
+        <p><a class="btn" href="mailto:abdul@kineticmobiles.es?subject=I%20want%20a%20Kinetic%20GenAI%20demo">Request a demo</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="color:var(--text)">Kinetic GenAI</b><br>
+      Un producto de Abdu Tech SL · Barcelona, España<br>
+      Caso real: Kinetic Mobiles, Calle Cartagena 309, junto a la Sagrada Família
+    </div>
+    <div>
+      Contacto: <a href="mailto:abdul@kineticmobiles.es">abdul@kineticmobiles.es</a><br>
+      Español · English · Català · ein bisschen Deutsch
+    </div>
+  </div>
+</footer>
+
+<script>
+  var chats = {
+    es: [
+      ["them", "Hola, se me ha roto la pantalla y mañana viajo. ¿Podéis repararla hoy?"],
+      ["us", "¡Hola! Sí, la mayoría de reparaciones las hacemos en unos 30 minutos. ¿Qué modelo es tu móvil? Te confirmo precio y te reservo hueco."],
+      ["them", "Es un iPhone 13. ¿Cuánto sería?"],
+      ["us", "Te paso el precio exacto y, si te encaja, te lo dejo listo hoy mismo. Estamos en Calle Cartagena 309, junto a la Sagrada Família."]
+    ],
+    en: [
+      ["them", "Hi! My screen just broke and I fly home tomorrow. Can you fix it today?"],
+      ["us", "Hi! Yes, most repairs take about 30 minutes. Which phone model do you have? I'll confirm the exact price and book you in."],
+      ["them", "It's an iPhone 13. How much would it be?"],
+      ["us", "I'll give you the exact price and, if it works for you, we'll have it ready today. We're at Calle Cartagena 309, by the Sagrada Família."]
+    ],
+    ca: [
+      ["them", "Hola, se m'ha trencat la pantalla i demà viatjo. La podeu reparar avui?"],
+      ["us", "Hola! Sí, la majoria de reparacions les fem en uns 30 minuts. Quin model és el teu mòbil? Et confirmo el preu i et reservo lloc."],
+      ["them", "És un iPhone 13. Quant seria?"],
+      ["us", "Et passo el preu exacte i, si t'encaixa, te'l deixo llest avui mateix. Som a Calle Cartagena 309, al costat de la Sagrada Família."]
+    ],
+    de: [
+      ["them", "Hallo, mein Display ist kaputt und ich fliege morgen. Können Sie es heute reparieren?"],
+      ["us", "Hallo! Ja, die meisten Reparaturen dauern etwa 30 Minuten. Welches Modell haben Sie? Ich bestätige den genauen Preis."],
+      ["them", "Ein iPhone 13. Was würde es kosten?"],
+      ["us", "Ich nenne Ihnen den genauen Preis, und wenn es passt, ist es heute fertig. Wir sind in der Calle Cartagena 309, bei der Sagrada Família."]
+    ]
+  };
+  var body = document.getElementById("chat-body");
+  function render(lang) {
+    body.innerHTML = "";
+    chats[lang].forEach(function (m) {
+      var d = document.createElement("div");
+      d.className = "msg " + m[0];
+      d.textContent = m[1];
+      body.appendChild(d);
+    });
+  }
+  document.querySelectorAll(".lang").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".lang").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      render(b.dataset.lang);
+    });
+  });
+  render("es");
+</script>
+</body>
+</html>
